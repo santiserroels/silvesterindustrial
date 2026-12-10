@@ -3,8 +3,10 @@ import { useProducts } from '../../queries'
 import { formatMoney, priceToNumber } from '../../utils'
 import CartContext from './CartContext'
 
+const EMPTY_PRODUCTS: Product[] = []
+
 const CartProvider = ({ children }: PropsWithChildren) => {
-    const { data: products = [], isLoading, isFetching } = useProducts()
+    const { data: products = EMPTY_PRODUCTS, isLoading, isFetching } = useProducts()
     const [quantities, setQuantities] = useState<Record<string, number>>({})
 
     const setQuantity = useCallback((hash: string, quantity: number) => {

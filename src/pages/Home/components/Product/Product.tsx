@@ -10,6 +10,7 @@ interface ProductProps {
 const Product = ({ product }: ProductProps) => {
     const { quantities, setQuantity } = useCart()
     const { sku, name, price, hash, image_id, stock, description, category } = product
+    const quantity = quantities[hash] ?? 0
 
     return (
         <div
@@ -38,11 +39,11 @@ const Product = ({ product }: ProductProps) => {
             <p translate="no" className="notranslate">{price}</p>
             <p className="text-gray-400 text-xs line-clamp-2 h-[34px] mb-1">{description}</p>
             <div className={`flex justify-center items-center gap-2 ${sku === '' ? 'mt-[1.25rem]' : null}`}>
-                <Button type="button" onClick={() => setQuantity(hash, quantities[hash] - 1)} disabled={!stock}>
+                <Button type="button" onClick={() => setQuantity(hash, quantity - 1)} disabled={!stock}>
                     <MinusIcon className="size-4" />
                 </Button>
                 <input
-                    value={quantities[hash]}
+                    value={quantity}
                     type="number"
                     className="[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none w-[4.5rem] text-center focus-visible:outline-0 inset-shadow-sm rounded-lg p-1 border-[1px] border-gray-200"
                     onChange={(e) => {
@@ -52,7 +53,7 @@ const Product = ({ product }: ProductProps) => {
                     }}
                     disabled={!stock}
                 />
-                <Button type="button" onClick={() => setQuantity(hash, quantities[hash] + 1)} disabled={!stock}>
+                <Button type="button" onClick={() => setQuantity(hash, quantity + 1)} disabled={!stock}>
                     <PlusIcon className="size-4" />
                 </Button>
             </div>

@@ -1,5 +1,5 @@
 import 'react'
-import { Fragment, useEffect, useMemo, useState } from 'react'
+import { Fragment, useMemo, useState } from 'react'
 import { Loader, SearchBar } from '../../components'
 import { useSearchParams } from 'react-router'
 import { CategoryFilter, Product } from './components'
@@ -8,7 +8,6 @@ import { useCart } from '../../context'
 const Home = () => {
     const { products, isLoading } = useCart()
     const [searchParams] = useSearchParams()
-    const [filteredProducts, setFilteredProducts] = useState<Product[]>([])
     const [searchValue, setSearchValue] = useState('')
 
     const categories = useMemo(
@@ -25,30 +24,17 @@ const Home = () => {
         [products]
     )
 
-    useEffect(() => {
-        if (searchValue !== '' && searchParams.get('category')) {
-            const filteredProducts = products.filter(
-                ({ name, category }) =>
-                    name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase()) &&
-                    category === searchParams.get('category')
-            )
-            return setFilteredProducts(filteredProducts)
-        }
+    const selectedCategory = searchParams.get('category')
 
-        if (searchValue !== '') {
-            const filteredProducts = products.filter(({ name }) =>
-                name.toLocaleLowerCase().includes(searchValue.toLocaleLowerCase())
-            )
-            return setFilteredProducts(filteredProducts)
-        }
+    const filteredProducts = useMemo(() => {
+        const search = searchValue.toLocaleLowerCase()
 
-        if (searchParams.get('category')) {
-            const filteredProducts = products.filter(({ category }) => category === searchParams.get('category'))
-            return setFilteredProducts(filteredProducts)
-        }
-
-        setFilteredProducts(products)
-    }, [searchValue, products, searchParams])
+        return products.filter(
+            ({ name, category }) =>
+                (search === '' || name.toLocaleLowerCase().includes(search)) &&
+                (!selectedCategory || category === selectedCategory)
+        )
+    }, [searchValue, products, selectedCategory])
 
     if (isLoading) {
         return <Loader />
