@@ -26,7 +26,7 @@ const Product = ({ product }: ProductProps) => {
                 // Below w800, Google serves large PNGs from a JPEG thumbnail (transparency lost -> black background).
                 // -rw-lo: lossy WebP, keeps alpha at ~20 KB instead of a ~150 KB PNG.
                 <img
-                    src={`https://lh3.googleusercontent.com/d/${image_id}=w800-rw-lo`}
+                    src={`https://lh3.googleusercontent.com/d/${image_id}=rw-lo`}
                     width="100%"
                     className="h-[100px] object-contain mb-4 mt-4"
                     referrerPolicy="no-referrer"
