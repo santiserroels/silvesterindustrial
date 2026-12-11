@@ -23,8 +23,10 @@ const Product = ({ product }: ProductProps) => {
                 {category}
             </div>
             {image_id ? (
+                // Below w800, Google serves large PNGs from a JPEG thumbnail (transparency lost -> black background).
+                // -rw-lo: lossy WebP, keeps alpha at ~20 KB instead of a ~150 KB PNG.
                 <img
-                    src={`https://drive.google.com/thumbnail?id=${image_id}&sz=w300`}
+                    src={`https://lh3.googleusercontent.com/d/${image_id}=w800-rw-lo`}
                     width="100%"
                     className="h-[100px] object-contain mb-4 mt-4"
                     referrerPolicy="no-referrer"
@@ -36,7 +38,9 @@ const Product = ({ product }: ProductProps) => {
             )}
             <p className="text-primary text-xs">{sku}</p>
             <p className="line-clamp-2 h-[48px]">{name}</p>
-            <p translate="no" className="notranslate">{price}</p>
+            <p translate="no" className="notranslate">
+                {price}
+            </p>
             <p className="text-gray-400 text-xs line-clamp-2 h-[34px] mb-1">{description}</p>
             <div className={`flex justify-center items-center gap-2 ${sku === '' ? 'mt-[1.25rem]' : null}`}>
                 <Button type="button" onClick={() => setQuantity(hash, quantity - 1)} disabled={!stock}>
